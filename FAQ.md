@@ -59,3 +59,21 @@ The underlying implementation in ROHD for large `LogicValues` uses Dart's `BigIn
 > Big integers are signed and can have an arbitrary number of significant digits, only limited by memory.
 
 https://api.flutter.dev/flutter/dart-core/BigInt-class.html
+
+## Question 5
+
+Why didn't the generated RTL assign value when using `.put()`? 
+
+**Answer**
+
+`.put()` is non-synthesizable signal deposition (think testbench poke). That why the generated RTL value do not assign value.
+
+## Question 6
+
+Is there any difference when execute ROHD code on web browser (Github Codespace) vs native platform? 
+
+**Answer**
+
+The codespace is not really running in-browser, it's connected to a server hosted by GitHub with the front-end server only hosted in the browser.  You're running on a "real" system, not just a javascript engine. Thefore, its won't be any difference running ROHD code on Github codespace vs native platform.
+
+Note about javascript have to do with the fact that Dart can also be compiled directly into native javascript, which we're not doing in any of these tutorials.
