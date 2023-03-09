@@ -66,7 +66,7 @@ Why didn't the generated RTL assign value when using `.put()`?
 
 **Answer**
 
-`.put()` is non-synthesizable signal deposition (think testbench poke). That why the generated RTL value do not assign value.
+`.put()` is non-synthesizable signal deposition (think testbench poke). That is why the generated RTL code does not assign value.
 
 ## Question 6
 
