@@ -60,7 +60,7 @@ The underlying implementation in ROHD for large `LogicValues` uses Dart's `BigIn
 
 https://api.flutter.dev/flutter/dart-core/BigInt-class.html
 
-## Question 5: Non-Synthesizable signal `.put()` vs system verilog generation 
+## Question 5: Non-Synthesizable signal `.put()` and RTL generation
 
 Why didn't the generated RTL assign value when using `.put()`? 
 
