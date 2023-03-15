@@ -258,3 +258,10 @@ void main() {
   print(b.value.toString(includeWidth: false));
 }
 ```
+
+Output:
+
+```dart
+00000000
+01111100
+```
