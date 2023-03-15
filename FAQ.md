@@ -235,10 +235,14 @@ f <= [d, c, a].rswizzle().zeroExtend(f.width);
 
 ## Chapter 10: ROHD `withset` multiple bits at once
 
+Reference: https://github.com/intel/rohd/discussions/308
+
 Is it possible to access a range of indices in ROHD using syntax similar to `Logic a[2:4] = '01'` like Python? The ROHD example,
 `e = e.withSet(3, d)` function only changes a single bit. What if we want to change multiple bits at once? Is it possible to have syntax similar to python like above?
 
 **Answer**
+
+Reference: https://github.com/intel/rohd/discussions/309
 
 There are some restrictions related to the fact that this syntax is not planned to be added to Dart: https://github.com/dart-lang/sdk/issues/983#issuecomment-842176477. 
 
