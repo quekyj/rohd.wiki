@@ -233,7 +233,7 @@ There is a method [zeroExtend](https://pub.dev/documentation/rohd/latest/rohd/Lo
 f <= [d, c, a].rswizzle().zeroExtend(f.width);
 ```
 
-# Chapter 10: ROHD `withset` multiple bits at once
+## Chapter 10: ROHD `withset` multiple bits at once
 
 Is it possible to access a range of indices in ROHD using syntax similar to `Logic a[2:4] = '01'` like Python? The ROHD example,
 `e = e.withSet(3, d)` function only changes a single bit. What if we want to change multiple bits at once? Is it possible to have syntax similar to python like above?
