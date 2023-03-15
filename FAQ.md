@@ -128,13 +128,13 @@ endmodule : ConstantValue
 
 In the ROHD documentation, there is no mention of blocking and non-blocking assignments, as there is in System Verilog (https://nandland.com/blocking-vs-nonblocking-in-verilog/). The documentation only mentions the following:
 
-To assign one signal to the value of another signal, use the <= operator. This is a hardware synthesizable assignment that connects two wires together.
+To assign one signal to the value of another signal, use the `<=` operator. This is a hardware synthesizable assignment that connects two wires together.
 
-Assignments within an _Always block should be executed conditionally, so use the < operator, which creates a [ConditionalAssign](https://intel.github.io/rohd/rohd/ConditionalAssign-class.html) object instead of <=.
+Assignments within an _Always block should be executed conditionally, so use the `<` operator, which creates a [ConditionalAssign](https://intel.github.io/rohd/rohd/ConditionalAssign-class.html) object instead of `<=`.
 
-In System Verilog's always block, you have the option to use <= or =. There is a difference between <= and < in the always block because it depends on your sensitivity list and the sequence of how you place the line. It affects the simulation result. Outside of the always block, there is only a single equal sign.
+In System Verilog's always block, you have the option to use `<=` or `=`. There is a difference between `<=` and `<` in the always block because it depends on your sensitivity list and the sequence of how you place the line. It affects the simulation result. Outside of the always block, there is only a single equal sign.
 
-The question is, how does ROHD know when to use <= or < and how to use blocking and non-blocking assignment in ROHD?
+The question is, how does ROHD know when to use `<=` or `<` and how to use blocking and non-blocking assignment in ROHD?
 
 **Answer**
 
@@ -168,10 +168,11 @@ Combinational([
 
 ## Question 9: ROHD swizzle output variable must be equal to the swizzle result width
 
+In ROHD, the width of the swizzle must be equal to the width of the output. The code below fails with error message 
 
-In ROHD, the width of the swizzle must be equal to the width of the output. The code below fail with error message Uncaught Error: Failed to put value on signal (f): Updated value width mismatch. The width of 10'bzzzz00111z should be 11.
+`Uncaught Error: Failed to put value on signal (f): Updated value width mismatch. The width of 10'bzzzz00111z should be 11`.
 
-Will there be support that allows 0 to be added Infront if the width of the output is larger than the swizzle?
+Will there be support that allows `0` to be added Infront if the width of the output is larger than the swizzle?
 
 ```dart
 import 'package:rohd/rohd.dart';
@@ -234,9 +235,26 @@ f <= [d, c, a].rswizzle().zeroExtend(f.width);
 
 # Chapter 10: ROHD `withset` multiple bits at once
 
-Is it possible to access a range of indices in ROHD using syntax similar to Logic a[2:4] = '01' like Python? The ROHD example,
-e = e.withSet(3, d) function only changes a single bit. What if we want to change multiple bits at once? Is it possible to have syntax similar to python like above?
+Is it possible to access a range of indices in ROHD using syntax similar to `Logic a[2:4] = '01'` like Python? The ROHD example,
+`e = e.withSet(3, d)` function only changes a single bit. What if we want to change multiple bits at once? Is it possible to have syntax similar to python like above?
 
 **Answer**
 
-There are some restrictions related to the fact that this syntax is not planned to be added to Dart: https://github.com/dart-lang/sdk/issues/983#issuecomment-842176477.
+There are some restrictions related to the fact that this syntax is not planned to be added to Dart: https://github.com/dart-lang/sdk/issues/983#issuecomment-842176477. 
+
+You can change multiple bits as such:
+
+```dart
+import 'package:rohd/rohd.dart';
+
+void main() {
+  final a = Logic(width: 8);
+  final b = Logic(width: 8);
+  
+  b <= a.withSet(2, Const(31, width: 5));
+  a.put(0);
+  
+  print(a.value.toString(includeWidth: false));
+  print(b.value.toString(includeWidth: false));
+}
+``
