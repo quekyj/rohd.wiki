@@ -126,8 +126,6 @@ endmodule : ConstantValue
 
 ## Question 8: ROHD Blocking and Non-Blocking Assignment
 
-Refer: (https://github.com/intel/rohd/discussions/307)
-
 In the ROHD documentation, there is no mention of blocking and non-blocking assignments, as there is in System Verilog (https://nandland.com/blocking-vs-nonblocking-in-verilog/). The documentation only mentions the following:
 
 To assign one signal to the value of another signal, use the <= operator. This is a hardware synthesizable assignment that connects two wires together.
@@ -139,6 +137,8 @@ In System Verilog's always block, you have the option to use <= or =. There is a
 The question is, how does ROHD know when to use <= or < and how to use blocking and non-blocking assignment in ROHD?
 
 **Answer**
+
+Refer: (https://github.com/intel/rohd/discussions/307)
 
 `<=` (`assign` in Verilog) is used outside of `Combinational`/`Sequential` blocks.
 
