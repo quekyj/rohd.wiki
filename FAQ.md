@@ -80,6 +80,7 @@ Note about javascript have to do with the fact that Dart can also be compiled di
 
 ## Question 7: ROHD `Const()` and generated RTL code
 
+
 Why does the generated RTL code not show the `assign` statement when using `Const()` in ROHD?
 
 **Answer**
@@ -122,3 +123,45 @@ output logic [15:0] a
 assign a = 16'h5;
 endmodule : ConstantValue
 ```
+
+## Question 8: ROHD Blocking and Non-Blocking Assignment
+
+Refer: (https://github.com/intel/rohd/discussions/307)
+
+In the ROHD documentation, there is no mention of blocking and non-blocking assignments, as there is in System Verilog (https://nandland.com/blocking-vs-nonblocking-in-verilog/). The documentation only mentions the following:
+
+To assign one signal to the value of another signal, use the <= operator. This is a hardware synthesizable assignment that connects two wires together.
+
+Assignments within an _Always block should be executed conditionally, so use the < operator, which creates a [ConditionalAssign](https://intel.github.io/rohd/rohd/ConditionalAssign-class.html) object instead of <=.
+
+In System Verilog's always block, you have the option to use <= or =. There is a difference between <= and < in the always block because it depends on your sensitivity list and the sequence of how you place the line. It affects the simulation result. Outside of the always block, there is only a single equal sign.
+
+The question is, how does ROHD know when to use <= or < and how to use blocking and non-blocking assignment in ROHD?
+
+**Answer**
+
+`<=` (`assign` in Verilog) is used outside of `Combinational`/`Sequential` blocks.
+
+`<` (blocking/non-blocking assignment) is used inside `Combinational`/`Sequential` blocks.
+
+For a blocking assignment use the `Combinational` block, for a non-blocking assignment use the `Sequential` block. ROHD does not allow mixing different assignment types in the same block.
+
+More
+
+ROHD has two logical assignment operators: `<=` and `<`.
+
+`<=` (similar to [assign](https://www.chipverify.com/verilog/verilog-assign-statement) from Verilog) cannot be used inside `Combinational`/`Sequential` procedural blocks. It should behave like `Combinational` with a single assignment (although there are still some problems with the equivalence of behavior (https://github.com/intel/rohd/issues/286)), for example:
+
+```dart
+a0 <= b0;
+d0 <= c0;
+
+Combinational([
+   a1 < b1
+]);
+Combinational([
+   d1 < c1
+]);
+```
+
+`<` is used for blocking or non-blocking assignment depending on the type of procedural block: `Combinational` (blocking), `Sequential` (non-blocking). Since ROHD clearly separates combinational (always_comb) and sequential (always_ff) logic, the user cannot mix different types of logic in the same procedural block (always) (see https://www.verilogpro.com/systemverilog-always_comb-always_ff/).
