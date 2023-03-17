@@ -128,9 +128,9 @@ endmodule : ConstantValue
 
 In the ROHD documentation, there is no mention of blocking and non-blocking assignments, as there is in System Verilog (https://nandland.com/blocking-vs-nonblocking-in-verilog/). The documentation only mentions the following:
 
-To assign one signal to the value of another signal, use the `<=` operator. This is a hardware synthesizable assignment that connects two wires together.
+> To assign one signal to the value of another signal, use the `<=` operator. This is a hardware synthesizable assignment that connects two wires together.
 
-Assignments within an _Always block should be executed conditionally, so use the `<` operator, which creates a [ConditionalAssign](https://intel.github.io/rohd/rohd/ConditionalAssign-class.html) object instead of `<=`.
+> Assignments within an _Always block should be executed conditionally, so use the `<` operator, which creates a [ConditionalAssign](https://intel.github.io/rohd/rohd/ConditionalAssign-class.html) object instead of `<=`.
 
 In System Verilog's always block, you have the option to use `<=` or `=`. There is a difference between `<=` and `<` in the always block because it depends on your sensitivity list and the sequence of how you place the line. It affects the simulation result. Outside of the always block, there is only a single equal sign.
 
