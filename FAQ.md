@@ -150,19 +150,7 @@ More
 
 ROHD has two logical assignment operators: `<=` and `<`.
 
-`<=` (similar to [assign](https://www.chipverify.com/verilog/verilog-assign-statement) from Verilog) cannot be used inside `Combinational`/`Sequential` procedural blocks. It should behave like `Combinational` with a single assignment (although there are still some problems with the equivalence of behavior (https://github.com/intel/rohd/issues/286)), for example:
-
-```dart
-a0 <= b0;
-d0 <= c0;
-
-Combinational([
-   a1 < b1
-]);
-Combinational([
-   d1 < c1
-]);
-```
+`<=` (similar to [assign](https://www.chipverify.com/verilog/verilog-assign-statement) from Verilog) cannot be used inside `Combinational`/`Sequential` procedural blocks. It should behave like `Combinational` with a single assignment.
 
 `<` is used for blocking or non-blocking assignment depending on the type of procedural block: `Combinational` (blocking), `Sequential` (non-blocking). Since ROHD clearly separates combinational (always_comb) and sequential (always_ff) logic, the user cannot mix different types of logic in the same procedural block (always) (see https://www.verilogpro.com/systemverilog-always_comb-always_ff/).
 
