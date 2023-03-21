@@ -260,6 +260,8 @@ Output:
 
 ## Question 11: Unit Test shows a more details reason of failure
 
+Reference: https://github.com/intel/rohd/discussions/320
+
 In the unit test provided by ROHD, is there any way to see the reason/variables that cause the failure? 
 
 **Answer**
