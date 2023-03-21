@@ -262,7 +262,8 @@ Output:
 
 In the unit test provided by ROHD, is there any way to see the reason/variables that cause the failure? 
 
-Answer:
+**Answer**
+
 You can use the `reason` named argument in `expect` to print a more helpful message.
 
 For example:
