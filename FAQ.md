@@ -257,3 +257,29 @@ Output:
 00000000
 01111100
 ```
+
+## Question 11: Unit Test shows a more details reason of failure
+
+In the unit test provided by ROHD, is there any way to see the reason/variables that cause the failure? 
+
+Answer:
+You can use the `reason` named argument in `expect` to print a more helpful message.
+
+For example:
+
+```dart
+final expected = faTruthTable(i, j, k).sum;
+final actual = sum.value.toInt();
+expect(sum.value.toInt(), expected,
+   reason: 'For inputs a=$i, b=$j, cIn=$k,'
+           ' expected sum=$expected but found $actual');
+```
+
+Now when the test fails it prints:
+
+```dart
+Expected: <0>
+  Actual: <1>
+For inputs a=1, b=1, cIn=1, expected sum=0 but found 1
+```
+
