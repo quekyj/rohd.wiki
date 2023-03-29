@@ -286,3 +286,68 @@ Expected: <0>
 For inputs a=1, b=1, cIn=1, expected sum=0 but found 1
 ```
 
+## Question 12: Unit Testing in Sequential
+
+Reference: https://github.com/intel/rohd/discussions/331
+
+How should I code my unit testing if the expected result is one clock later? Like how am I going to test for flip flop? What if the output is one clock or two clocks later?
+
+**Answer**
+
+Here's an example where you can use `await` on the edges of the clock to drive stimulus and check values out of the flop.
+
+```dart
+import 'dart:async';
+import 'package:rohd/rohd.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('test flop', () async {
+    final clk = SimpleClockGenerator(10).clk;
+    final input = Logic(width: 8);
+    final output = FlipFlop(clk, input).q;
+
+    /// Prints the current state of the flop.
+    void printFlop([String message = '']) {
+      print('@${Simulator.time}:\t'
+          ' input=${input.value}, output=${output.value}\t$message');
+    }
+
+    // set a max time in case something goes longer than expected
+    Simulator.setMaxSimTime(100);
+
+    // kick off the simulator, but dont wait for it, so we can do other async
+    // stuff meanwhile.
+    unawaited(Simulator.run());
+
+    await clk.nextPosedge;
+    input.put(0);
+
+    // check after posedge sampling that the value matches expectations
+    await clk.nextPosedge;
+    printFlop('After sampling 0');
+    expect(output.value.toInt(), 0);
+
+    // drive a new value onto the flop
+    input.put(0xa5);
+
+    printFlop('After driving 0xa5, before posedge sampling');
+    await clk.nextPosedge;
+    printFlop('After driving 0xa5 and posedge sampling');
+    expect(output.value.toInt(), 0xa5);
+
+    // we're done, we can end the simulation
+    Simulator.endSimulation();
+
+    await Simulator.simulationEnded;
+  });
+}
+```
+
+The output of this test looks like this:
+
+```cmd
+@15:	 input=8'h0, output=8'h0	After sampling 0
+@15:	 input=8'ha5, output=8'h0	After driving 0xa5, before posedge sampling
+@25:	 input=8'ha5, output=8'ha5	After driving 0xa5 and posedge sampling
+```
